@@ -1,49 +1,30 @@
 #include <iostream>
-#include <SDL3/SDL.h>
+#include <exception>
+
+#include "app/window.h"
+#include "math/vec3.h"
 
 int main() {
-  bool running = true;
 
-  if (!SDL_Init(SDL_INIT_VIDEO)) {
-    std::cerr << "SDL_Init Error: " << SDL_GetError() << std::endl;
-    SDL_Quit();
-    return 1;
-  }
+  vec3 a(1, 0, 0), b(0, 1, 0);
+  std::cout << "a + b = " << a + b << std::endl;   // (1, 1, 0)
+  std::cout << "dot(a, b) = " << dot(a, b) << std::endl;   // 0  (perpendicular)
+std::cout << "cross(a,b) = " << cross(a, b) << std::endl;   // (0, 0, 1)
+  std::cout << "len(3,4,0) = " << vec3(3,4,0).length() << std::endl; // 5
+  std::cout << "normalize = " << normalize(vec3(3,4,0)) << std::endl; // (0.6, 0.8, 0)
 
-  SDL_Window *win = SDL_CreateWindow("Hello World!", 640, 480, 0);
-  if (win == nullptr) {
-    std::cerr << "SDL_CreateWindow Error: " << SDL_GetError() << std::endl;
-    SDL_Quit();
-    return 1;
-  }
+  try {
+    Window window("RTEngineDeepEXR", 800, 450);
 
-  // Renderer - the object that draws into the window 
-  SDL_Renderer *ren = SDL_CreateRenderer(win, nullptr); //  nullptr - let SDL pick the best driver
-  if (ren == nullptr) {
-    std::cerr << "SDL_CreateRenderer Error: " << SDL_GetError() << std::endl;
-    SDL_DestroyWindow(win);
-    SDL_Quit();
-    return 1;
-  }
-
-  while(running) {
-    // Handle all events that happened since the last frame
-    SDL_Event event;
-    while (SDL_PollEvent(&event)) {
-
-      if (event.type == SDL_EVENT_QUIT) {
-        running = false;
-      }
-
-      SDL_SetRenderDrawColor(ren, 30, 30, 60, 255);
-      SDL_RenderClear(ren); // clear the window
-      SDL_RenderPresent(ren); // show pixels on screen
-
+    while (window.isOpen()) {
+      window.pollEvents();   // 1. events
+      window.present();      // 2. draw + show
     }
+  }   // destructor runs, SDL is cleaned up
+  catch (const std::exception& e) {
+      std::cerr << e.what() << std::endl;
+      return 1;
   }
-
-  SDL_DestroyRenderer(ren);
-  SDL_DestroyWindow(win);
-  SDL_Quit();  
+  
   return 0;
 }
