@@ -1,0 +1,86 @@
+# ---- Build directories ----
+build/
+build-*/
+cmake-build-*/
+out/
+bin/
+lib/
+
+# ---- CMake ----
+CMakeCache.txt
+CMakeFiles/
+CMakeScripts/
+CMakeUserPresets.json
+cmake_install.cmake
+install_manifest.txt
+CTestTestfile.cmake
+Testing/
+_deps/
+compile_commands.json
+
+# ---- Compiled objects ----
+*.o
+*.ko
+*.elf
+*.slo
+*.lo
+*.gch
+*.pch
+*.pcm
+*.ilk
+*.map
+*.exp
+
+# ---- Libraries ----
+*.a
+*.la
+*.lai
+*.lib
+*.so
+*.so.*
+*.dylib
+*.dll
+
+# ---- Executables ----
+*.exe
+*.out
+*.app
+# Extensionless Linux binaries built in the project root
+/rt
+/app
+
+# ---- Debug / profiling ----
+*.pdb
+*.dSYM/
+core
+core.*
+vgcore.*
+perf.data*
+gmon.out
+*.gcda
+*.gcno
+*.gcov
+
+# ---- Package managers ----
+vcpkg_installed/
+conan/
+
+# ---- Editors / IDEs ----
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+.idea/
+*.swp
+*.swo
+*~
+.cache/
+.clangd/
+
+# ---- OS ----
+.DS_Store
+Thumbs.db
+
+# ---- Ray tracer output images ----
+*.ppm
