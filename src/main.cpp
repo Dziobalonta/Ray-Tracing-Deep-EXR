@@ -2,7 +2,13 @@
 #include <exception>
 
 #include "app/window.h"
-#include "math/vec3.h"
+#include "core/vec3.h"
+#include "core/framebuffer.h"
+
+const int width = 800;
+const int height = 450;
+
+Framebuffer fb(width, height);
 
 int main() {
 
@@ -14,11 +20,11 @@ int main() {
   std::cout << "normalize = " << normalize(vec3(3,4,0)) << std::endl; // (0.6, 0.8, 0)
 
   try {
-    Window window("RTEngineDeepEXR", 800, 450);
+    Window window("RTEngineDeepEXR", width, height);
 
     while (window.isOpen()) {
-      window.pollEvents();   // 1. events
-      window.present();      // 2. draw + show
+      window.pollEvents();   // events
+      window.present(fb);      // draw + show
     }
   }   // destructor runs, SDL is cleaned up
   catch (const std::exception& e) {

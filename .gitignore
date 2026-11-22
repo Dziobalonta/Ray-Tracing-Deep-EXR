@@ -52,7 +52,6 @@ compile_commands.json
 # ---- Debug / profiling ----
 *.pdb
 *.dSYM/
-core
 core.*
 vgcore.*
 perf.data*

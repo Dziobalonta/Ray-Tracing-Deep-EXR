@@ -2,6 +2,8 @@
 
 struct SDL_Window;
 struct SDL_Renderer;
+struct SDL_Texture;
+class Framebuffer;
 
 class Window {
 public:
@@ -13,11 +15,12 @@ public:
     Window& operator=(const Window&) = delete;
 
     void pollEvents(); // handle all pending events
-    void present(); // draw the current frame and show it
+    void present(const Framebuffer& fb); // draw the current frame and show it
     bool isOpen() const { return running; } // false after the user closed the window
 
 private:
     SDL_Window* win = nullptr;
     SDL_Renderer* ren = nullptr;
+    SDL_Texture* tex = nullptr;
     bool running = true;
 };

@@ -25,6 +25,8 @@ find_package(SDL3 REQUIRED)
 add_executable(app
   src/main.cpp
   src/app/window.cpp
+  src/core/framebuffer.cpp
+  src/core/image_io.cpp
 )
 
 # Turn on compiler warnings for our code
@@ -34,3 +36,4 @@ target_compile_options(app PRIVATE -Wall -Wextra -Wpedantic)
 target_link_libraries(app PRIVATE SDL3::SDL3)
 
 target_include_directories(app PRIVATE src)
+target_include_directories(app SYSTEM PRIVATE third_party)

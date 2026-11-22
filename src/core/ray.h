@@ -1,6 +1,6 @@
 #pragma once
 
-#include "math/vec.h"
+#include "core/vec.h"
 
 struct ray
 {
