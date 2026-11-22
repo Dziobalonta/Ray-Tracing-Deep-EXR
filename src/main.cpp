@@ -4,11 +4,26 @@
 #include "app/window.h"
 #include "core/vec3.h"
 #include "core/framebuffer.h"
+#include "scene/camera.h"
 
 const int width = 800;
 const int height = 450;
 
 Framebuffer fb(width, height);
+
+// Colour for a ray that hits nothing: blue when pointing up, green when pointing down
+color skyColor(const ray& r) {
+
+  // direction.y is between -1 (straight down) and +1 (straight up)
+  // Turning that into a = 0 (down) .. 1 (up)
+  double a = 0.5 * (r.direction.y + 1.0);
+
+  color green(0.2, 0.7, 0.3);
+  color blue(0.5, 0.7, 1.0);
+
+  // interpolation
+  return a * blue + (1.0 - a) * green;
+}
 
 int main() {
 
@@ -19,12 +34,24 @@ int main() {
   std::cout << "len(3,4,0) = " << vec3(3,4,0).length() << std::endl; // 5
   std::cout << "normalize = " << normalize(vec3(3,4,0)) << std::endl; // (0.6, 0.8, 0)
 
+  point3 origin = point3(0,0,0);
+  point3 LookAt = point3(0,0,-1);
+  vec3 worldUp = vec3(0,1,0);
+  Camera cam(origin, LookAt, worldUp, width, height, 16);
+
+  for (int y = 0; y < height; y++) {
+    for (int x = 0; x < width; x++) {
+      ray r = cam.getRay(x + 0.5, y + 0.5); // ray through the centre of pixel (x, y)
+      fb.setPixel(x, y, skyColor(r)); // colour it by where the ray points
+    }
+  }
+
   try {
     Window window("RTEngineDeepEXR", width, height);
 
     while (window.isOpen()) {
-      window.pollEvents();   // events
-      window.present(fb);      // draw + show
+      window.pollEvents(); // events
+      window.present(fb); // draw + show
     }
   }   // destructor runs, SDL is cleaned up
   catch (const std::exception& e) {

@@ -27,6 +27,7 @@ add_executable(app
   src/app/window.cpp
   src/core/framebuffer.cpp
   src/core/image_io.cpp
+  src/scene/camera.cpp
 )
 
 # Turn on compiler warnings for our code
