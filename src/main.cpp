@@ -1,10 +1,12 @@
 #include <iostream>
 #include <exception>
+#include <limits>
 
 #include "app/window.h"
 #include "core/vec3.h"
 #include "core/framebuffer.h"
 #include "scene/camera.h"
+#include "scene/sphere.h"
 
 const int width = 800;
 const int height = 450;
@@ -39,10 +41,23 @@ int main() {
   vec3 worldUp = vec3(0,1,0);
   Camera cam(origin, LookAt, worldUp, width, height, 16);
 
+  Sphere sphere(point3(0,1,-3), 1.0);
+  const double infinity = std::numeric_limits<double>::infinity();
+
   for (int y = 0; y < height; y++) {
     for (int x = 0; x < width; x++) {
       ray r = cam.getRay(x + 0.5, y + 0.5); // ray through the centre of pixel (x, y)
-      fb.setPixel(x, y, skyColor(r)); // colour it by where the ray points
+
+      hit hit;
+      if (sphere.intersect(r, 0.001, infinity, hit)) {
+        // normal is -1..1 per axis -> map to 0..1 so it's a visible colour
+        color normalColor = 0.5 * (hit.normal + color(1,1,1));
+        fb.setPixel(x, y, normalColor);
+      }else {
+        fb.setPixel(x, y, skyColor(r)); // colour it by where the ray points
+      }
+      
+      
     }
   }
 
