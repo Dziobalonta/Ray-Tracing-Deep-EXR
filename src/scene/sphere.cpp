@@ -35,7 +35,7 @@ bool Sphere::intersect(const Ray &r, double tMin, double tMax, Hit &hit) const
   double t = (-SV + sqrtD) / VV; // Nearer one
 
   if (t >= tMax || t <= tMin) {   // not in the window
-    t = (-SV + sqrtD) / VV;       // then the farther one (exit)
+    t = (-SV - sqrtD) / VV;       // then the farther one (exit)
     if (t <= tMin || t >= tMax) { // not in the window either?
         return false;             // no valid hit
     }
@@ -45,6 +45,7 @@ bool Sphere::intersect(const Ray &r, double tMin, double tMax, Hit &hit) const
   hit.point = r.at(t); // convert to world space
   // normal = (point - C) / r
   hit.normal = (hit.point - center) / radius;
+  hit.material = &material;
   return true;
 }
 

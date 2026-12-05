@@ -11,7 +11,8 @@ private:
   point3 center;
   double radius;
 public:
-  Sphere(const point3& _center, double _radius): center(_center), radius(_radius) {}
+  Sphere(const point3& _center, double _radius, const Material& _material)
+  : Shape(_material), center(_center), radius(_radius) {}
   ~Sphere();
 
 

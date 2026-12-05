@@ -1,5 +1,7 @@
 #include "plane.h"
 
+#include "core/constants.h"
+
 #include <cmath>
 
 // Ray-plane intersection: "distance divided by speed"
@@ -11,7 +13,7 @@ bool Plane::intersect(const Ray &r, double tMin, double tMax, Hit &hit) const
   double steps = dot(r.direction, normal);
 
     // Ray parallel to the plane: it never gets closer (and we must not divide by ~0)
-    if (std::abs(steps) < 1e-9) {
+    if (std::abs(steps) < ParallelEpsilon) {
         return false;
     }
 
@@ -26,6 +28,7 @@ bool Plane::intersect(const Ray &r, double tMin, double tMax, Hit &hit) const
     hit.t = t;
     hit.point = r.at(t);
     hit.normal = normal;    // a plane faces the same way everywhere
+    hit.material = &material;
     return true;
 }
 

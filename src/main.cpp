@@ -1,6 +1,5 @@
 #include <iostream>
 #include <exception>
-#include <limits>
 #include <memory>
 
 #include "app/window.h"
@@ -10,6 +9,9 @@
 #include "scene/sphere.h"
 #include "scene/scene.h"
 #include "scene/plane.h"
+#include "core/constants.h"
+#include "scene/light.h"
+#include "render/whitted.h"
 
 
 const int width = 800;
@@ -43,29 +45,43 @@ int main() {
   point3 origin = point3(0,0,0);
   point3 LookAt = point3(0,0,-1);
   vec3 worldUp = vec3(0,1,0);
-  Camera cam(origin, LookAt, worldUp, width, height, 16);
+  Camera cam(origin, LookAt, worldUp, width, height, 24);
+
+  Material red;
+  red.kd = color(0.8, 0.1, 0.1);
+  red.Ia = color(0.1, 0.02, 0.02);
+
+  Material grey;
+  grey.kd = color(0.6, 0.6, 0.6);
+
+  Material glass;
+  glass.kd = color(1.0, 1.0 ,1.0);
+  glass.Ia = color(0.1, 0.1, 0.1);
+  glass.kn = 1.5;
+  glass.kt = 0.85;
+
+
 
   Scene scene;
-  scene.add(std::make_unique<Sphere>(point3(0,0,-3), 1.0));
-  scene.add(std::make_unique<Sphere>(point3(30,0,-30), 15.0));
-  scene.add(std::make_unique<Plane>(point3(0,-1,0), vec3(0,1,0)));
-
-  const double infinity = std::numeric_limits<double>::infinity();
+  scene.add(std::make_unique<Sphere>(point3(1,0,-5), 1.0, red));
+  scene.add(std::make_unique<Sphere>(point3(-1,1,-10), 2.0, red));
+  scene.add(std::make_unique<Sphere>(point3(0,0.25,-3), 0.5, glass));
+  scene.add(std::make_unique<Plane>(point3(0,-1,0), vec3(0,1,0), grey));
+  scene.addLight({point3(2, 4, 0), color(1, 1, 1)});
 
   for (int y = 0; y < height; y++) {
     for (int x = 0; x < width; x++) {
       Ray r = cam.getRay(x + 0.5, y + 0.5); // ray through the centre of pixel (x, y)
+      fb.setPixel(x, y, trace(r, scene));
 
-      Hit hit;
-      if (scene.intersect(r, 0.001, infinity, hit)) {
-        // normal is -1..1 per axis -> map to 0..1 so it's a visible colour
-        color normalColor = 0.5 * (hit.normal + color(1,1,1));
-        fb.setPixel(x, y, normalColor);
-      }else {
-        fb.setPixel(x, y, skyColor(r)); // colour it by where the ray points
-      }
-      
-      
+      // Hit hit;
+      // if (scene.intersect(r, tMinEpsilon, Infinity, hit)) {
+      //   // normal is -1..1 per axis -> map to 0..1 so it's a visible colour
+      //   color normalColor = 0.5 * (hit.normal + color(1,1,1));
+      //   fb.setPixel(x, y, normalColor);
+      // }else {
+      //   fb.setPixel(x, y, skyColor(r)); // colour it by where the ray points
+      // }
     }
   }
 

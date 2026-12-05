@@ -30,7 +30,8 @@ add_executable(app
   src/scene/camera.cpp
   src/scene/sphere.cpp
   src/scene/scene.cpp
-    src/scene/plane.cpp
+  src/scene/plane.cpp
+  src/render/whitted.cpp
 )
 
 # Turn on compiler warnings for our code

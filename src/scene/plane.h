@@ -13,7 +13,8 @@ private:
   point3 point; // where the plane is. Any point on it works
   vec3 normal; // how its tilted
 public:
-  Plane(const point3& _point, const vec3& _normal): point(_point), normal(normalize(_normal)) {}
+  Plane(const point3& _point, const vec3& _normal, const Material& _material)
+  : Shape(_material), point(_point), normal(normalize(_normal)) {}
   ~Plane();
 
   bool intersect(const Ray& r, double tMin, double tMax, Hit& hit) const override;
