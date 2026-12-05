@@ -29,6 +29,7 @@ add_executable(app
   src/core/image_io.cpp
   src/scene/camera.cpp
   src/scene/sphere.cpp
+  src/scene/scene.cpp
 )
 
 # Turn on compiler warnings for our code

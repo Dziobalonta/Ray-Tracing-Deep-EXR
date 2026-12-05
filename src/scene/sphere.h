@@ -3,8 +3,9 @@
 #include "core/vec3.h"
 #include "core/ray.h"
 #include "scene/hit.h"
+#include "scene/shape.h"
 
-class Sphere
+class Sphere: public Shape
 {
 private:
   point3 center;
@@ -16,5 +17,5 @@ public:
 
   // Does the ray hit this sphere with tMin < t < tMax?
   // If yes: fills 'hit' and returns true. If no: returns false and leaves 'hit' unchanged.
-  bool intersect(const ray& r, double tMin, double tMax, hit& hit) const;
+  bool intersect(const Ray& r, double tMin, double tMax, Hit& hit) const;
 };

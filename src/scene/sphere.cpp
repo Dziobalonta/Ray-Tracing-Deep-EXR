@@ -9,7 +9,7 @@
 // t > 0: two solutions. The ray enters.
 // Intersection condition:
 // S*V < 0
-bool Sphere::intersect(const ray &r, double tMin, double tMax, hit &hit) const
+bool Sphere::intersect(const Ray &r, double tMin, double tMax, Hit &hit) const
 {
   //   S = ray origin relative to the spheres centre (sphere moved to the origin)
   //   V = ray direction

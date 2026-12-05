@@ -2,15 +2,15 @@
 
 #include "core/vec3.h"
 
-struct ray
+struct Ray
 {
   point3 origin; // where the ray starts
   vec3 direction; // vector where its going, normalized
 
   // default constructor which takes no arguments
-  constexpr ray() = default;
+  constexpr Ray() = default;
   // default constructor
-  constexpr ray(const point3& o, const vec3& d): origin(o), direction(d) {}
+  constexpr Ray(const point3& o, const vec3& d): origin(o), direction(d) {}
 
   // Point on the ray after moving 'steps' along it.
   // Because 'direction' is normalized (length 1), 'steps' is the real distance

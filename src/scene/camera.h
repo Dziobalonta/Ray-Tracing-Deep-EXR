@@ -24,7 +24,7 @@ public:
 
   // Ray from the camera through a point on the image, given in pixels
   // px, py: position in pixels (x + 0.5, y + 0.5; for the pixel's centre)
-  ray getRay(double pixelX, double pixelY) const;
+  Ray getRay(double pixelX, double pixelY) const;
 
 };
 

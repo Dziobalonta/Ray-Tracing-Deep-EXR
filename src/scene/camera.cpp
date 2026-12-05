@@ -14,7 +14,7 @@ Camera::Camera(const point3& position, const point3& lookAt, const vec3& worldUp
   viewportHeight = viewportWidth * (double(imageHeight) / imageWidth);
 }
 
-ray Camera::getRay(double pixelX, double pixelY) const {
+Ray Camera::getRay(double pixelX, double pixelY) const {
   // Where on the image are we? 0..1, independent of resolution
   double posX = pixelX / imageWidth;  // 0 = left edge,  1 = right edge
   double posY = pixelY / imageHeight; // 0 = top edge,   1 = bottom edge
@@ -27,7 +27,7 @@ ray Camera::getRay(double pixelX, double pixelY) const {
   //  conversion from unit-length direction, so ray distance = real distance in the scene
   vec3 direction = normalize(pointOnViewport - origin);
 
-  return ray(origin, direction);
+  return Ray(origin, direction);
 }
 
 Camera::~Camera() {}
