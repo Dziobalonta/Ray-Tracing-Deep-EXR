@@ -9,6 +9,7 @@
 #include "scene/camera.h"
 #include "scene/sphere.h"
 #include "scene/scene.h"
+#include "scene/plane.h"
 
 
 const int width = 800;
@@ -47,6 +48,7 @@ int main() {
   Scene scene;
   scene.add(std::make_unique<Sphere>(point3(0,0,-3), 1.0));
   scene.add(std::make_unique<Sphere>(point3(30,0,-30), 15.0));
+  scene.add(std::make_unique<Plane>(point3(0,-1,0), vec3(0,1,0)));
 
   const double infinity = std::numeric_limits<double>::infinity();
 

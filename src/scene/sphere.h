@@ -17,5 +17,5 @@ public:
 
   // Does the ray hit this sphere with tMin < t < tMax?
   // If yes: fills 'hit' and returns true. If no: returns false and leaves 'hit' unchanged.
-  bool intersect(const Ray& r, double tMin, double tMax, Hit& hit) const;
+  bool intersect(const Ray& r, double tMin, double tMax, Hit& hit) const override;
 };
