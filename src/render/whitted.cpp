@@ -104,6 +104,13 @@ color trace(const Ray& ray, const Scene &scene, int depth)
       color T = trace(Ray(hit.point, normalize(P)), scene, depth - 1);
       
       result += m.kt * T;
+    }  else {
+      // This is an Extension to Whitted method
+      // T is assumed to be zero because of total internal reflection
+      // Extension: send the k_t share along R instead of losing it
+      vec3 R = Vp + 2.0 * N; // R
+      color S = trace(Ray(hit.point, normalize(R)), scene, depth - 1);
+      result += m.kt * S;
     }
   }
 

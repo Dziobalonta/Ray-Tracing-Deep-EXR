@@ -28,8 +28,8 @@ int main() {
   std::cout << "len(3,4,0) = " << vec3(3,4,0).length() << std::endl; // 5
   std::cout << "normalize = " << normalize(vec3(3,4,0)) << std::endl; // (0.6, 0.8, 0)
 
-  point3 origin = point3(0,0,0);
-  point3 LookAt = point3(0,0,-1);
+  point3 origin = point3(0,1,1);
+  point3 LookAt = point3(0,0,-10);
   vec3 worldUp = vec3(0,1,0);
   Camera cam(origin, LookAt, worldUp, width, height, 24);
 
@@ -52,10 +52,19 @@ int main() {
   mirror.Ia = color(0.0, 0.0, 0.0);
   mirror.ks = 0.8;
 
+  Material glassAirInside;
+  glassAirInside.kd = color(0.0, 0.0, 0.0);
+  glassAirInside.Ia = color(0.0, 0.0, 0.0);
+  glassAirInside.kt = 1.0;          // lets everything through
+  glassAirInside.kn = 1.0 / 1.5;    // glass -> air
+
   Scene scene;
-  scene.add(std::make_unique<Sphere>(point3(1,0,-5), 1.0, mirror));
-  scene.add(std::make_unique<Sphere>(point3(-1,1,-10), 2.0, red));
+  scene.add(std::make_unique<Sphere>(point3(2.75,0,-5), 1.0, mirror));
+  scene.add(std::make_unique<Sphere>(point3(-4,1,-10), 2.0, red));
+
   scene.add(std::make_unique<Sphere>(point3(0,0.25,-3), 0.5, glass));
+  scene.add(std::make_unique<Sphere>(point3(0,0.25,-3), 0.49, glassAirInside));
+
   scene.add(std::make_unique<Plane>(point3(0,-1,0), vec3(0,1,0), grey));
   scene.addLight({point3(2, 4, 0), color(1, 1, 1)});
 
