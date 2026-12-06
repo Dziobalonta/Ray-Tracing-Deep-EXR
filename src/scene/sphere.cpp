@@ -32,10 +32,10 @@ bool Sphere::intersect(const Ray &r, double tMin, double tMax, Hit &hit) const
   // Two possible hits
   // t_- = (−SV − sqrtD) / VV
   // t_+ = (−SV + sqrtD) / VV
-  double t = (-SV + sqrtD) / VV; // Nearer one
+  double t = (-SV - sqrtD) / VV; // Nearer one
 
   if (t >= tMax || t <= tMin) {   // not in the window
-    t = (-SV - sqrtD) / VV;       // then the farther one (exit)
+    t = (-SV + sqrtD) / VV;       // then the farther one (exit)
     if (t <= tMin || t >= tMax) { // not in the window either?
         return false;             // no valid hit
     }

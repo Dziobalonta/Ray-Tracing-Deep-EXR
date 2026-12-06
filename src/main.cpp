@@ -55,12 +55,10 @@ int main() {
   grey.kd = color(0.6, 0.6, 0.6);
 
   Material glass;
-  glass.kd = color(1.0, 1.0 ,1.0);
-  glass.Ia = color(0.1, 0.1, 0.1);
+  glass.kd = color(0.05, 0.05 , 0.05);
+  glass.Ia = color(0.0, 0.0, 0.0);
   glass.kn = 1.5;
   glass.kt = 0.85;
-
-
 
   Scene scene;
   scene.add(std::make_unique<Sphere>(point3(1,0,-5), 1.0, red));
@@ -73,15 +71,6 @@ int main() {
     for (int x = 0; x < width; x++) {
       Ray r = cam.getRay(x + 0.5, y + 0.5); // ray through the centre of pixel (x, y)
       fb.setPixel(x, y, trace(r, scene));
-
-      // Hit hit;
-      // if (scene.intersect(r, tMinEpsilon, Infinity, hit)) {
-      //   // normal is -1..1 per axis -> map to 0..1 so it's a visible colour
-      //   color normalColor = 0.5 * (hit.normal + color(1,1,1));
-      //   fb.setPixel(x, y, normalColor);
-      // }else {
-      //   fb.setPixel(x, y, skyColor(r)); // colour it by where the ray points
-      // }
     }
   }
 
