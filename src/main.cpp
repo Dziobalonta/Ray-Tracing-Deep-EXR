@@ -19,20 +19,6 @@ const int height = 450;
 
 Framebuffer fb(width, height);
 
-// Colour for a ray that hits nothing: blue when pointing up, green when pointing down
-color skyColor(const Ray& r) {
-
-  // direction.y is between -1 (straight down) and +1 (straight up)
-  // Turning that into a = 0 (down) .. 1 (up)
-  double a = 0.5 * (r.direction.y + 1.0);
-
-  color green(0.2, 0.7, 0.3);
-  color blue(0.5, 0.7, 1.0);
-
-  // interpolation
-  return a * blue + (1.0 - a) * green;
-}
-
 int main() {
 
   vec3 a(1, 0, 0), b(0, 1, 0);
@@ -59,9 +45,15 @@ int main() {
   glass.Ia = color(0.0, 0.0, 0.0);
   glass.kn = 1.5;
   glass.kt = 0.85;
+  glass.ks = 0.1; 
+
+  Material mirror;
+  mirror.kd = color(0.1, 0.1, 0.1);
+  mirror.Ia = color(0.0, 0.0, 0.0);
+  mirror.ks = 0.8;
 
   Scene scene;
-  scene.add(std::make_unique<Sphere>(point3(1,0,-5), 1.0, red));
+  scene.add(std::make_unique<Sphere>(point3(1,0,-5), 1.0, mirror));
   scene.add(std::make_unique<Sphere>(point3(-1,1,-10), 2.0, red));
   scene.add(std::make_unique<Sphere>(point3(0,0.25,-3), 0.5, glass));
   scene.add(std::make_unique<Plane>(point3(0,-1,0), vec3(0,1,0), grey));

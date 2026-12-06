@@ -8,8 +8,17 @@
 #include <algorithm> // max
 #include <cmath> // abs, sqrt
 
-static color background() {
-  return color(0.0, 0.0, 0.0);
+// Colour for a ray that hits nothing: blue when pointing up, light blue when pointing down
+static color background(const Ray& r) {
+  // direction.y is between -1 (straight down) and +1 (straight up)
+  // Turning that into a = 0 (down) .. 1 (up)
+  double a = 0.5 * (r.direction.y + 1.0);
+
+  color lightBlue(0.2, 0.5, 0.7);
+  color blue(0.5, 0.7, 1.0);
+
+  // interpolation
+  return a * blue + (1.0 - a) * lightBlue;
 }
 
 // Whitted (1980) illumination:
@@ -18,14 +27,14 @@ color trace(const Ray& ray, const Scene &scene, int depth)
 {
   // Too many bounces: stop and contribute nothing
   if (depth <= 0) {
-    return color(0.0, 0.0, 0.0);
+    return background(ray);
   }
 
   Hit hit;
 
   if (!scene.intersect(ray, tMinEpsilon, Infinity, hit))
   {
-    return background();
+    return background(ray);
   }
 
   const Material& m = *hit.material;
@@ -55,17 +64,34 @@ color trace(const Ray& ray, const Scene &scene, int depth)
     result += m.kd * light.intensity * NdotL;
   }
 
+  // REFLECTION
+  // k_s * S
+  // S - the intensity of light incident from the S direction
+  // Vp = V / |V*N|
+  //  R = Vp + 2 * N
+  vec3 Vp = V / std::abs(dot(V,N)); // Vp
+
+  if (m.ks > 0.0)
+  {
+    vec3 R = Vp + 2 * N; // R
+
+    // !!! Recursion
+    color S = trace(Ray(hit.point, normalize(R)), scene, depth - 1);
+    
+    result += m.ks * S;
+  }
+  
+
   // REFRACTION
   // k_t * T
   // T - the intensity of light from the P direction
 
-  if(m.kt > 0.0) {
 
-    // V_p = V / |V*N|
-    // k_f = 1 / sqrt( (k_n)^2 * |V_p|^2 − |V_p + N|^2 )
-    // P = k_f (N + V_p) − N
-    vec3 Vp = V / std::abs(dot(V,N)); // V'
-    // vec3 R = Vp + 2 * N;              // R
+  // k_f = 1 / sqrt( (k_n)^2 * |V_p|^2 − |V_p + N|^2 )
+  // P = k_f (N + V_p) − N
+
+
+  if(m.kt > 0.0) {
     vec3 VpulsN = Vp + N;
 
     double underRoot = kn * kn * dot(Vp, Vp) - dot(VpulsN, VpulsN); // (k_n)^2 * |V_p|^2 − |V_p + N|^2
