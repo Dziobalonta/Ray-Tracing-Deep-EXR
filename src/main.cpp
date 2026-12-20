@@ -1,6 +1,9 @@
 #include <iostream>
 #include <exception>
 #include <memory>
+#include <chrono>
+#include <locale>
+#include <iomanip>   // setw, setprecision
 
 #include "app/window.h"
 #include "core/vec3.h"
@@ -20,14 +23,14 @@ const int height = 450;
 
 Framebuffer fb(width, height);
 
-int main() {
+// Number format: group digits by 3, separated by a space (1 015 233)
+struct SpaceSeparator : std::numpunct<char>
+{
+  char do_thousands_sep() const override { return ' '; } // the separator character
+  std::string do_grouping() const override { return "\3"; } // groups of 3 digits
+};
 
-  vec3 a(1, 0, 0), b(0, 1, 0);
-  std::cout << "a + b = " << a + b << std::endl;   // (1, 1, 0)
-  std::cout << "dot(a, b) = " << dot(a, b) << std::endl;   // 0  (perpendicular)
-  std::cout << "cross(a,b) = " << cross(a, b) << std::endl;   // (0, 0, 1)
-  std::cout << "len(3,4,0) = " << vec3(3,4,0).length() << std::endl; // 5
-  std::cout << "normalize = " << normalize(vec3(3,4,0)) << std::endl; // (0.6, 0.8, 0)
+int main() {
 
   point3 origin = point3(0,1,1);
   point3 LookAt = point3(0,0,-10);
@@ -69,7 +72,32 @@ int main() {
   scene.add(std::make_unique<Plane>(point3(0,-1,0), vec3(0,1,0), grey));
   scene.addLight({point3(2, 4, 0), color(1, 1, 1)});
 
+
+  traceRayCount = 0;
+  shadowRayCount = 0;
+  primaryRayCount = 0;
+
+  auto start = std::chrono::steady_clock::now();
   render(scene,cam,fb);
+  auto end = std::chrono::steady_clock::now();
+
+  std::chrono::duration<double> elapsed = end - start;
+
+  std::cout.imbue(std::locale(std::cout.getloc(), new SpaceSeparator));
+  std::cout << std::fixed << std::setprecision(3);   // 3 decimals for doubles
+
+  std::cout << std::left  << std::setw(16) << "Render time:"
+            << std::right << std::setw(12) << elapsed.count() << " s\n";
+  std::cout << std::left  << std::setw(16) << "Total rays:"
+            << std::right << std::setw(12) << traceRayCount + shadowRayCount << "\n";
+  std::cout << std::left  << std::setw(16) << "Primary rays:" // from cam
+            << std::right << std::setw(12) << primaryRayCount << "\n";
+  std::cout << std::left  << std::setw(16) << "Secondary rays:" // reflected + refracted
+            << std::right << std::setw(12) << traceRayCount - primaryRayCount << "\n";
+  std::cout << std::left  << std::setw(16) << "Shadow rays:"
+            << std::right << std::setw(12) << shadowRayCount << "\n";
+  std::cout << std::left  << std::setw(16) << "Rays per pixel:"
+            << std::right << std::setw(12) << double(traceRayCount + shadowRayCount) / (width * height) << "\n";
 
   try {
     Window window("RTEngineDeepEXR", width, height);

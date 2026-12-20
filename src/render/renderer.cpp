@@ -47,6 +47,7 @@ static color sampleSquare(const Scene& scene, const Camera& camera,
   color centre = trace(camera.getRay(x + half, y + half), scene);
   color right  = trace(camera.getRay(x + size, y + half), scene);
   color bottom = trace(camera.getRay(x + half, y + size), scene);
+  primaryRayCount += 5;
 
   // Each quarter has equal area → the weighted sum is the plain average
   color sum = sampleSquare(scene, camera, x,        y,        half, c00,  top,    left,   centre, level + 1)
@@ -67,7 +68,8 @@ void render(const Scene& scene, const Camera& camera, Framebuffer& fb)
 
   for (int y = 0; y <= h; y++) {
     for (int x = 0; x <= w; x++) {
-      corners[y * (w + 1) + x] = trace(camera.getRay(x, y), scene);   // corner, so no +0.5
+      corners[y * (w + 1) + x] = trace(camera.getRay(x, y), scene);
+      primaryRayCount++;
     }
   }
 

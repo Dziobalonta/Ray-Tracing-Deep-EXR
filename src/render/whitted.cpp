@@ -30,6 +30,7 @@ color trace(const Ray& ray, const Scene &scene, int depth)
     return color(0,0,0);
   }
 
+  traceRayCount++;
   Hit hit;
 
   if (!scene.intersect(ray, tMinEpsilon, Infinity, hit))
@@ -66,6 +67,7 @@ color trace(const Ray& ray, const Scene &scene, int depth)
 
     double lightPassing = 1.0;
 
+    shadowRayCount++;
     if (scene.intersect(shadowRay, tMinEpsilon, distanceToLight, blocker))
     {
       // in shadow: this light is opaque blocker (kt = 0) -> 0, glass (kt = 0.85) -> 0.85
