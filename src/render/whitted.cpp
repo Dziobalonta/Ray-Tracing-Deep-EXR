@@ -55,13 +55,28 @@ color trace(const Ray& ray, const Scene &scene, int depth)
 
   for (const Light& light: scene.getLights())
   {
+    // Computing normalize(light.position - hit.point) manually to use the variables later
+    vec3 toLight = light.position - hit.point;
+    double distanceToLight = toLight.length();
     // L_j: direction from the surface to light j
-    vec3 L = normalize(light.position - hit.point);
+    vec3 L = toLight / distanceToLight;
+
+    Ray shadowRay(hit.point, L);
+    Hit blocker;
+
+    double lightPassing = 1.0;
+
+    if (scene.intersect(shadowRay, tMinEpsilon, distanceToLight, blocker))
+    {
+      // in shadow: this light is opaque blocker (kt = 0) -> 0, glass (kt = 0.85) -> 0.85
+      lightPassing = blocker.material->kt;
+    }
+    
 
     // N*L_j
     double NdotL = std::max(0.0, dot(N, L)); //  light behind the surface contributes 0
 
-    result += m.kd * light.intensity * NdotL;
+    result += m.kd * light.intensity * NdotL * lightPassing;
   }
 
   // REFLECTION
