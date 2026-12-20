@@ -7,4 +7,6 @@
 
 inline std::uint64_t primaryRayCount = 0;
 
-void render(const Scene& scene, const Camera& camera, Framebuffer& fb);
+void renderWhittedAdaptive(const Scene& scene, const Camera& camera, Framebuffer& fb);
+
+void renderDistributed(const Scene& scene, const Camera& camera, Framebuffer& fb, int n);

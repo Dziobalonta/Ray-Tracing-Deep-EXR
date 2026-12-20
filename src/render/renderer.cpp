@@ -1,8 +1,9 @@
 #include "render/renderer.h"
-#include "render/whitted.h"
+#include "render/shading.h"
 #include "core/constants.h"
+#include "core/random.h"
 
-#include <cmath>   // abs
+#include <cmath> // abs
 #include <vector>
 
 // Checks if 2 colors differs more than a treshold
@@ -58,7 +59,9 @@ static color sampleSquare(const Scene& scene, const Camera& camera,
   return sum / 4.0;
 }
 
-void render(const Scene& scene, const Camera& camera, Framebuffer& fb)
+// Whitted (1980): Renders as with Adaptive AA
+// rays at pixel corners, subdivide where they differ
+void renderWhittedAdaptive(const Scene& scene, const Camera& camera, Framebuffer& fb)
 {
   int w = fb.width();
   int h = fb.height();
@@ -85,4 +88,28 @@ void render(const Scene& scene, const Camera& camera, Framebuffer& fb)
 
     }
   }
+}
+
+// Cook 1984: NxN Distributed rays per pixel (each ray gets its own random light point, lens point, ...)
+void renderDistributed(const Scene& scene, const Camera& camera, Framebuffer& fb, int n)
+{
+  for (int y = 0; y < fb.height(); y++) {
+      for (int x = 0; x < fb.width(); x++) {
+
+        color sum(0.0, 0.0, 0.0);
+
+        // Split the pixel into NxN cells, shoot one ray through a random point in each cell
+        for (int sy = 0; sy < n; sy++) {
+          for (int sx = 0; sx < n; sx++) {
+            double px = x + (sx + random01()) / n;
+            double py = y + (sy + random01()) / n;
+
+            primaryRayCount++;
+            sum += trace(camera.getRay(px, py), scene);
+          }
+        }
+
+        fb.setPixel(x, y, sum / double(n * n)); // average of all NxN rays
+      }
+    }
 }

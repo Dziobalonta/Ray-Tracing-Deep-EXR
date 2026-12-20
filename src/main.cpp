@@ -14,7 +14,7 @@
 #include "scene/plane.h"
 #include "core/constants.h"
 #include "scene/light.h"
-#include "render/whitted.h"
+#include "render/shading.h"
 #include "render/renderer.h"
 
 
@@ -70,7 +70,7 @@ int main() {
   scene.add(std::make_unique<Sphere>(point3(0,0.25,-3), 0.49, glassAirInside));
 
   scene.add(std::make_unique<Plane>(point3(0,-1,0), vec3(0,1,0), grey));
-  scene.addLight({point3(2, 4, 0), color(1, 1, 1)});
+  scene.addLight({point3(2, 4, 0), color(1, 1, 1), 1.0});
 
 
   traceRayCount = 0;
@@ -78,7 +78,7 @@ int main() {
   primaryRayCount = 0;
 
   auto start = std::chrono::steady_clock::now();
-  render(scene,cam,fb);
+  renderDistributed(scene,cam,fb,5);
   auto end = std::chrono::steady_clock::now();
 
   std::chrono::duration<double> elapsed = end - start;

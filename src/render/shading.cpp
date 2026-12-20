@@ -1,9 +1,10 @@
-#include "whitted.h"
+#include "shading.h"
 
 #include "core/vec3.h"
 #include "core/ray.h"
 #include "core/constants.h"
 #include "scene/scene.h"
+#include "core/random.h"
 
 #include <algorithm> // max
 #include <cmath> // abs, sqrt
@@ -56,8 +57,14 @@ color trace(const Ray& ray, const Scene &scene, int depth)
 
   for (const Light& light: scene.getLights())
   {
+    // Cook 1984: "choose a location on the light and trace a ray from the visible point to that location"
+    // The light seen from the surface looks like a disk facing the surface point
+    vec3 facing = normalize(hit.point - light.position);
+    point3 lightPoint = randomPointOnDisk(light.position, facing, light.size);
+    
+    
     // Computing normalize(light.position - hit.point) manually to use the variables later
-    vec3 toLight = light.position - hit.point;
+    vec3 toLight = lightPoint - hit.point;
     double distanceToLight = toLight.length();
     // L_j: direction from the surface to light j
     vec3 L = toLight / distanceToLight;

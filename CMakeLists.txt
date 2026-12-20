@@ -30,7 +30,7 @@ add_executable(app
   src/scene/sphere.cpp
   src/scene/scene.cpp
   src/scene/plane.cpp
-  src/render/whitted.cpp
+  src/render/shading.cpp
   src/render/renderer.cpp
 )
 

@@ -14,6 +14,7 @@ Camera::Camera(const point3& position, const point3& lookAt, const vec3& worldUp
   viewportHeight = viewportWidth * (double(imageHeight) / imageWidth);
 }
 
+// TODO: Add Depth of Field
 Ray Camera::getRay(double pixelX, double pixelY) const {
   // Where on the image are we? 0..1, independent of resolution
   double posX = pixelX / imageWidth;  // 0 = left edge,  1 = right edge
