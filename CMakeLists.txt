@@ -21,7 +21,6 @@ endif()
 find_package(SDL3 REQUIRED)
 
 # The program: its name, and the .cpp files its built from
-# Add a new .cpp files to this list.
 add_executable(app
   src/main.cpp
   src/app/window.cpp
@@ -32,6 +31,7 @@ add_executable(app
   src/scene/scene.cpp
   src/scene/plane.cpp
   src/render/whitted.cpp
+  src/render/renderer.cpp
 )
 
 # Turn on compiler warnings for our code

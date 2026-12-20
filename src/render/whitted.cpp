@@ -27,7 +27,7 @@ color trace(const Ray& ray, const Scene &scene, int depth)
 {
   // Too many bounces: stop and contribute nothing
   if (depth <= 0) {
-    return background(ray);
+    return color(0,0,0);
   }
 
   Hit hit;
@@ -76,8 +76,19 @@ color trace(const Ray& ray, const Scene &scene, int depth)
     // N*L_j
     double NdotL = std::max(0.0, dot(N, L)); //  light behind the surface contributes 0
 
+    // Phong highlight: k_s * (N*L'_j)^n
+    if (NdotL > 0.0)
+    {
+      // the direction exactly in the middle between two directions - the bisector of an angle
+      vec3 Lhalf = normalize(L - V); // L'_j: halfway between the cam (-V) and the light
+      double NdotLhalf = std::max(0.0, dot(N,Lhalf));
+
+      result += m.ks * light.intensity * std::pow(NdotLhalf, m.n) * lightPassing;
+    }
+
     result += m.kd * light.intensity * NdotL * lightPassing;
   }
+
 
   // REFLECTION
   // k_s * S

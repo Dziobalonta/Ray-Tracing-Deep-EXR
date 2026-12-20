@@ -11,4 +11,5 @@ struct Material
   double ks = 0.0;                    // specular - mirror reflection strength
   double kt = 0.0;                    // transmission - transparency
   double kn = 1.0;                    // index of refraction (air 1.0, water 1.33, glass ~1.5)
+  double n  = 50.0;                   // Phong exponent - glossiness (higher = smaller, sharper highlight)
 };

@@ -12,6 +12,7 @@
 #include "core/constants.h"
 #include "scene/light.h"
 #include "render/whitted.h"
+#include "render/renderer.h"
 
 
 const int width = 800;
@@ -68,12 +69,7 @@ int main() {
   scene.add(std::make_unique<Plane>(point3(0,-1,0), vec3(0,1,0), grey));
   scene.addLight({point3(2, 4, 0), color(1, 1, 1)});
 
-  for (int y = 0; y < height; y++) {
-    for (int x = 0; x < width; x++) {
-      Ray r = cam.getRay(x + 0.5, y + 0.5); // ray through the centre of pixel (x, y)
-      fb.setPixel(x, y, trace(r, scene));
-    }
-  }
+  render(scene,cam,fb);
 
   try {
     Window window("RTEngineDeepEXR", width, height);
