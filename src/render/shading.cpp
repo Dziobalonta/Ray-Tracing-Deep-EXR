@@ -24,8 +24,9 @@ static color background(const Ray& r) {
 
 // Whitted (1980) illumination:
 // I = I_a + k_d*Σ_j(N*L_j) + k_s*S + k_t*T
-color trace(const Ray& ray, const Scene &scene, int depth)
+color trace(const Ray& ray, const Scene &scene, const RenderSettings& settings, int depth)
 {
+
   // Too many bounces: stop and contribute nothing
   if (depth <= 0) {
     return color(0,0,0);
@@ -57,11 +58,15 @@ color trace(const Ray& ray, const Scene &scene, int depth)
 
   for (const Light& light: scene.getLights())
   {
+    point3 lightPoint = light.position;
+
     // Cook 1984: "choose a location on the light and trace a ray from the visible point to that location"
     // The light seen from the surface looks like a disk facing the surface point
-    vec3 facing = normalize(hit.point - light.position);
-    point3 lightPoint = randomPointOnDisk(light.position, facing, light.size);
-    
+    if (settings.method == Method::Cook)
+    {
+      vec3 facing = normalize(hit.point - light.position);
+      lightPoint = randomPointOnDisk(light.position, facing, light.size);
+    }
     
     // Computing normalize(light.position - hit.point) manually to use the variables later
     vec3 toLight = lightPoint - hit.point;
@@ -111,7 +116,7 @@ color trace(const Ray& ray, const Scene &scene, int depth)
     vec3 R = Vp + 2 * N; // R
 
     // !!! Recursion
-    color S = trace(Ray(hit.point, normalize(R)), scene, depth - 1);
+    color S = trace(Ray(hit.point, normalize(R)), scene, settings, depth - 1);
     
     result += m.ks * S;
   }
@@ -119,7 +124,7 @@ color trace(const Ray& ray, const Scene &scene, int depth)
 
   // REFRACTION
   // k_t * T
-  // T - the intensity of light from the P direction
+  // T - the intensity of light from the P directionsettings
 
 
   // k_f = 1 / sqrt( (k_n)^2 * |V_p|^2 − |V_p + N|^2 )
@@ -136,15 +141,15 @@ color trace(const Ray& ray, const Scene &scene, int depth)
       vec3 P = kf * VpulsN - N; // P
 
       // !!! Recursion
-      color T = trace(Ray(hit.point, normalize(P)), scene, depth - 1);
+      color T = trace(Ray(hit.point, normalize(P)), scene, settings, depth - 1);
       
       result += m.kt * T;
-    }  else {
+    }  else if (settings.keepLightOnTotalInternalReflection){
       // This is an Extension to Whitted method
       // T is assumed to be zero because of total internal reflection
       // Extension: send the k_t share along R instead of losing it
       vec3 R = Vp + 2.0 * N; // R
-      color S = trace(Ray(hit.point, normalize(R)), scene, depth - 1);
+      color S = trace(Ray(hit.point, normalize(R)), scene, settings, depth - 1);
       result += m.kt * S;
     }
   }

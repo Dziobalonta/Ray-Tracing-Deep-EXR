@@ -16,6 +16,7 @@
 #include "scene/light.h"
 #include "render/shading.h"
 #include "render/renderer.h"
+#include "core/settings.h"
 
 
 const int width = 800;
@@ -77,8 +78,14 @@ int main() {
   shadowRayCount = 0;
   primaryRayCount = 0;
 
+  RenderSettings whitted;
+  RenderSettings cook;
+
+  cook.method = Method::Cook;
+  cook.samples = 5;
+
   auto start = std::chrono::steady_clock::now();
-  renderDistributed(scene,cam,fb,5);
+  render(scene,cam,fb,whitted);
   auto end = std::chrono::steady_clock::now();
 
   std::chrono::duration<double> elapsed = end - start;

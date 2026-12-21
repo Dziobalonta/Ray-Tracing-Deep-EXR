@@ -1,15 +1,17 @@
-Whitted with shadows highlits, and Adaptive AA:
-Render time:           0.124 s
-Total rays:        1 832 972
-Primary rays:        481 116
-Secondary rays:      534 117
-Shadow rays:         817 739
-Rays per pixel:        5.092
+1. Plugged, one thread, 800x405 px
 
-Cook's Distributed(Prenumbras only):
-Render time:           2.173 s
-Total rays:       24 104 841
-Primary rays:      9 000 000
-Secondary rays:    4 956 111
-Shadow rays:      10 148 730
-Rays per pixel:       66.958
+  Whitted with shadows highlits, and Adaptive AA:
+  Render time:           0.124 s
+  Total rays:        1 832 972
+  Primary rays:        481 116
+  Secondary rays:      534 117
+  Shadow rays:         817 739
+  Rays per pixel:        5.092
+
+  Cook's Distributed(Penumbras only):
+  Render time:           2.173 s
+  Total rays:       24 104 841
+  Primary rays:      9 000 000
+  Secondary rays:    4 956 111
+  Shadow rays:      10 148 730
+  Rays per pixel:       66.958
